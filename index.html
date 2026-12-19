@@ -102,6 +102,13 @@ h2 .n{font-weight:400;opacity:.8}
 .bl{flex:none;width:68px;color:var(--muted);font-size:13px;padding-top:2px}
 .ins{margin:8px 0 0;padding:10px 0 0 18px;border-top:1px solid var(--line);font-size:15px}
 .ins li{margin:3px 0}
+.news{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.nh{font-size:13px;color:var(--muted);margin-bottom:4px}
+.ni{padding:6px 0}
+.ni a,.ni b{display:block;color:var(--ink);text-decoration:none;font-weight:600}
+.ni small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+.nt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.news summary{min-height:44px;display:flex;align-items:center;color:var(--accent);cursor:pointer}
 .copybox{width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:12px;font-size:16px}
 .ev{display:flex;gap:12px;align-items:baseline;padding:10px 16px;border-top:1px solid var(--line)}
 .ev:first-child{border-top:0}
@@ -185,7 +192,7 @@ h2 .n{font-weight:400;opacity:.8}
 const $ = s => document.querySelector(s);
 const PRI = {high:3, medium:2, low:1};
 const DOT = {high:'var(--p-high)', medium:'var(--p-med)', low:'var(--p-low)'};
-let db, tasks = [], cats = ['Home','Work','Personal','Errands'], view = 'today', weekOff = 0, moving = null, lastBackup = 0, importMsg = '', pending = null, undoInfo = null, events = [], shareText = '', editing = null, pri = 'medium', storageOk = true;
+let db, tasks = [], cats = ['Home','Work','Personal','Errands'], view = 'today', weekOff = 0, moving = null, lastBackup = 0, importMsg = '', pending = null, undoInfo = null, events = [], shareText = '', news = null, loc = {lat:-36.85, lon:174.76, name:'Auckland'}, editing = null, pri = 'medium', storageOk = true;
 
 /* ---------- storage (IndexedDB) ---------- */
 const open = () => new Promise((res, rej) => {
@@ -282,8 +289,12 @@ function render(){
       <label class="big" for="repfile">Replace this week from file</label>
       <input type="file" id="repfile" class="vh" accept=".json,application/json">
       ${undoInfo ? '<button class="big" data-act="rep-undo">Undo last replace</button>' : ''}
+      <h2>Weather location</h2>
+      <p class="note">Using ${esc(loc.name)}. Forecasts differ between suburbs, so your actual location can change the numbers.</p>
+      <button class="big" data-act="geo">Use my current location</button>
+      ${loc.name !== 'Auckland' ? '<button class="big" data-act="geo-reset">Reset to Auckland</button>' : ''}
       <h2>Calendar and reminders</h2>
-      <p class="note">Run your iPhone Shortcut, then paste its output here. Reminders arrive as tasks and calendar events appear on Today and Week. Each paste replaces the events stored here. ${events.length} upcoming ${events.length === 1 ? 'event' : 'events'} loaded.</p>
+      <p class="note">Run your iPhone Shortcut, then paste its output here. Reminders arrive as tasks and calendar events appear on Today and Week. Each paste replaces the events stored here. Headlines from a Claude news sweep are pasted the same way. ${events.length} upcoming ${events.length === 1 ? 'event' : 'events'} loaded.</p>
       <button class="big primary" data-act="paste">Paste from clipboard</button>
       <h2>Plan with Claude</h2>
       <p class="note">Copies your open tasks and upcoming events as plain text to paste into a chat, for planning help or a Gmail sweep that fits around your week.</p>
@@ -408,6 +419,8 @@ $('#app').addEventListener('click', e => {
     else if (a === 'rep-undo') undoReplace();
     else if (a === 'paste') pasteImport();
     else if (a === 'copyweek') copyWeek();
+    else if (a === 'geo') useLocation();
+    else if (a === 'geo-reset') setLoc({lat:-36.85, lon:174.76, name:'Auckland'});
     return;
   }
   const nav = e.target.closest('[data-wk]');
@@ -448,7 +461,8 @@ async function importFile(f){
   let data;
   try { data = JSON.parse(await f.text()); } catch (e) { return say('That file isn\u2019t valid JSON. Nothing was imported.'); }
   const evs = data && !Array.isArray(data) && Array.isArray(data.events) ? data.events : null;
-  const list = Array.isArray(data) ? data : (data && Array.isArray(data.tasks) ? data.tasks : (evs ? [] : null));
+  const nws = data && !Array.isArray(data) && Array.isArray(data.news) ? data.news : null;
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.tasks) ? data.tasks : (evs || nws ? [] : null));
   if (!list) return say('No tasks or events found in that file. It should be a list of tasks or a backup from this app.');
   const have = new Set(tasks.map(t => t.id)), fresh = [];
   let skipped = 0, bad = 0, catsChanged = false;
@@ -471,8 +485,10 @@ async function importFile(f){
   if (storageOk && fresh.length){ try { await tx('tasks','readwrite',s => { fresh.forEach(t => s.put(t)); }); } catch (e) { fail(); } }
   if (catsChanged) saveCats();
   const evN = evs ? await setEvents(evs) : null;
-  const parts = [`Imported ${fresh.length} ${fresh.length === 1 ? 'task' : 'tasks'}.`];
+  const nwN = nws ? await setNews(nws) : null;
+  const parts = (fresh.length || (!evs && !nws)) ? [`Imported ${fresh.length} ${fresh.length === 1 ? 'task' : 'tasks'}.`] : [];
   if (evN !== null) parts.push(`Calendar updated with ${evN} upcoming ${evN === 1 ? 'event' : 'events'}.`);
+  if (nwN !== null) parts.push(`Brief updated with ${nwN} ${nwN === 1 ? 'headline' : 'headlines'}.`);
   if (skipped) parts.push(`${skipped} already here, left unchanged.`);
   if (bad) parts.push(`${bad} skipped for having no title.`);
   say(parts.join(' '));
@@ -588,6 +604,23 @@ async function pasteImport(){
 /* ---------- morning brief + copy my week ---------- */
 const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 const fmtMin = m => { const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + (h >= 12 ? 'pm' : 'am'); };
+function newsHtml(){
+  if (!news || !news.items.length) return '<div class="news"><div class="nh">No headlines yet. Ask Claude for a news sweep, then paste it in Settings.</div></div>';
+  const when = news.date === today() ? 'Updated ' + new Date(news.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : 'From ' + parse(news.date).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'}) + '. Ask Claude for a fresh sweep.';
+  const item = n => `<div class="ni"><span class="nt">${esc(n.topic)}</span>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>` : `<b>${esc(n.title)}</b>`}${n.summary || n.source ? `<small>${esc(n.summary)}${n.summary && n.source ? ' ' : ''}${n.source ? '(' + esc(n.source) + ')' : ''}</small>` : ''}</div>`;
+  const a = news.items.slice(0, 5), b = news.items.slice(5);
+  return `<div class="news"><div class="nh">In the news. ${esc(when)}</div>${a.map(item).join('')}${b.length ? `<details><summary>${b.length} more</summary>${b.map(item).join('')}</details>` : ''}</div>`;
+}
+async function setNews(list){
+  const ok = [], str = (v, m) => typeof v === 'string' ? v.trim().slice(0, m) : '';
+  for (const n of list.slice(0, 20)){
+    if (!n || typeof n.title !== 'string' || !n.title.trim()) continue;
+    ok.push({topic:str(n.topic, 30) || 'News', title:str(n.title, 200), summary:str(n.summary, 300), source:str(n.source, 40), url: typeof n.url === 'string' && /^https:\/\//.test(n.url.trim()) ? n.url.trim().slice(0, 500) : ''});
+  }
+  news = {date:today(), at:Date.now(), items:ok};
+  if (storageOk){ try { await tx('meta','readwrite',s => s.put({k:'news', v:news})); } catch (e) {} }
+  return ok.length;
+}
 function briefHtml(){
   const now = new Date(), hr = now.getHours(), nowMin = hr * 60 + now.getMinutes(), t0 = today();
   const part = hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening';
@@ -597,12 +630,20 @@ function briefHtml(){
   const todays = events.filter(e => e.date === t0);
   const pool = over.concat(due).sort((a, b) => (PRI[b.priority] - PRI[a.priority]) || a.due.localeCompare(b.due));
   const rows = [], ins = [];
-  let rain = null;
+  let rain = null, wet = false, dry = false;
   if (wx){
-    const c = wx.current, d = wx.daily, hi = d.temperature_2m_max[0], lo = d.temperature_2m_min[0];
-    rain = d.precipitation_probability_max[0];
-    const tip = rain != null && rain >= 50 ? ' Take an umbrella.' : hi >= 25 ? ' Warm day, think sun protection.' : lo <= 8 ? ' Cold start, dress in layers.' : '';
-    rows.push(['Weather', `${Math.round(c.temperature_2m)}\u00B0 ${wxText(c.weather_code)}, high ${Math.round(hi)}\u00B0, low ${Math.round(lo)}\u00B0` + (rain != null ? `, ${rain}% rain.` : '.') + tip]);
+    const c = wx.current, d = wx.daily, hi = d.temperature_2m_max[0], lo = d.temperature_2m_min[0], r = rainInfo();
+    let rt = '';
+    if (r){
+      wet = r.peak >= 50 && r.mm >= 0.5; dry = r.peak < 20;
+      rt = r.peak >= 30 ? `, rain peaks at ${r.peak}% around ${fmtMin(r.at * 60)} (about ${r.mm.toFixed(1)} mm left today)` : `, low rain chance (peak ${r.peak}%)`;
+    } else if (d.precipitation_probability_max){
+      rain = d.precipitation_probability_max[0]; wet = rain != null && rain >= 50; dry = rain != null && rain < 20;
+      rt = rain != null ? `, up to ${rain}% rain` : '';
+    }
+    const tip = wet ? ' Take an umbrella.' : hi >= 25 ? ' Warm day, think sun protection.' : lo <= 8 ? ' Cold start, dress in layers.' : '';
+    const upd = wxAt ? ` (updated ${new Date(wxAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})})` : '';
+    rows.push(['Weather', `${Math.round(c.temperature_2m)}\u00B0 ${wxText(c.weather_code)}, high ${Math.round(hi)}\u00B0, low ${Math.round(lo)}\u00B0${rt}.${tip}${upd}`]);
   }
   if (!events.length) rows.push(['Calendar', 'No calendar data yet. Paste from your Shortcut in Settings.']);
   else if (!todays.length) rows.push(['Calendar', 'No events today.']);
@@ -617,8 +658,8 @@ function briefHtml(){
   iv.forEach(([s0, e0]) => { const l = merged[merged.length - 1]; if (l && s0 <= l[1]) l[1] = Math.max(l[1], e0); else merged.push([s0, e0]); });
   merged.forEach(([s0, e0]) => booked += e0 - s0);
   if (pool.length >= 7 || (booked >= 300 && pool.length >= 3)) ins.push('Busy day. Consider moving lower-priority tasks to tomorrow.');
-  if (rain != null && rain >= 50 && due.some(t => t.category === 'Errands')) ins.push('Rain is likely and you have errands today. Batch them before it sets in, or move them.');
-  else if (rain != null && rain < 20 && due.some(t => t.category === 'Home')) ins.push('Dry day ahead. If any Home tasks are outdoors, today suits them.');
+  if (wet && due.some(t => t.category === 'Errands')) ins.push('Rain is likely and you have errands today. Batch them before it sets in, or move them.');
+  else if (dry && due.some(t => t.category === 'Home')) ins.push('Dry day ahead. If any Home tasks are outdoors, today suits them.');
   if (merged.length){
     const end = 1080; let cur = Math.max(480, nowMin), best = [0, 0];
     for (const [s0, e0] of merged){
@@ -635,7 +676,7 @@ function briefHtml(){
   if ((tt || te) && (!pool.length || hr >= 17)) ins.push(`Tomorrow: ${tt} ${tt === 1 ? 'task' : 'tasks'}, ${te} ${te === 1 ? 'event' : 'events'}.`);
   if (!ins.length && !pool.length && !todays.length) ins.push('A clear day. Pick one thing from All tasks to get ahead.');
   return `<div class="bh">${part} brief</div>` + rows.map(r => `<div class="br"><span class="bl">${r[0]}</span><span>${esc(r[1])}</span></div>`).join('') +
-    (ins.length ? `<ul class="ins">${ins.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    (ins.length ? `<ul class="ins">${ins.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') + newsHtml();
 }
 async function copyWeek(){
   const t0 = today(), open = tasks.filter(t => !t.done);
@@ -662,16 +703,41 @@ async function copyWeek(){
 }
 
 /* ---------- weather (Open-Meteo, no key; Auckland) ---------- */
-const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-36.85&longitude=174.76&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1';
+const wxUrl = () => 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon + '&current=temperature_2m,weather_code&hourly=precipitation_probability,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=1';
 let wx = null, wxAt = 0;
 const wxText = c => c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorm';
+function useLocation(){
+  if (!navigator.geolocation){ importMsg = 'Location isn\u2019t available on this device.'; render(); return; }
+  navigator.geolocation.getCurrentPosition(
+    p => setLoc({lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2), name:'Current location'}),
+    () => { importMsg = 'Couldn\u2019t get your location. Check that Location Services is allowed for Safari websites.'; render(); },
+    {timeout:10000, maximumAge:600000});
+}
+async function setLoc(l){
+  loc = l; wx = null; wxAt = 0;
+  if (storageOk){ try { await tx('meta','readwrite',s => { s.put({k:'loc', v:l}); s.put({k:'weather', v:null}); }); } catch (e) {} }
+  importMsg = 'Weather location set to ' + l.name + '.'; render(); loadWx();
+}
+function rainInfo(){
+  if (!wx || !wx.hourly || !wx.hourly.time) return null;
+  const h = wx.hourly, cur = new Date().getHours(), t0 = today();
+  let peak = 0, at = 0, mm = 0;
+  h.time.forEach((t, i) => {
+    const hr = Number(t.slice(11, 13));
+    if (t.slice(0, 10) !== t0 || hr < cur) return;
+    const p = h.precipitation_probability[i] || 0;
+    if (p > peak){ peak = p; at = hr; }
+    mm += h.precipitation[i] || 0;
+  });
+  return {peak, at, mm};
+}
 function showWx(){ const el = $('#brief'); if (el) el.innerHTML = briefHtml(); }
 async function loadWx(){
   try { const m = await tx('meta','readonly',s => s.get('weather')); if (m && m.v && m.v.date === today()){ wx = m.v.data; wxAt = m.v.at; showWx(); } } catch (e) {}
   if (Date.now() - wxAt < 18e5 || navigator.onLine === false) return;
   try {
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
-    const r = await fetch(WX_URL, {signal: ctl.signal}); clearTimeout(to);
+    const r = await fetch(wxUrl(), {signal: ctl.signal}); clearTimeout(to);
     if (!r.ok) return;
     const data = await r.json(); wx = data; wxAt = Date.now(); showWx();
     if (storageOk) tx('meta','readwrite',s => s.put({k:'weather', v:{date:today(), at:wxAt, data}})).catch(() => {});
@@ -692,6 +758,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     if (lb && lb.v) lastBackup = lb.v;
     const evm = await tx('meta','readonly',s => s.get('events'));
     if (evm && Array.isArray(evm.v)) events = evm.v;
+    const nm = await tx('meta','readonly',s => s.get('news'));
+    if (nm && nm.v && Array.isArray(nm.v.items)) news = nm.v;
+    const lm = await tx('meta','readonly',s => s.get('loc'));
+    if (lm && lm.v && Number.isFinite(lm.v.lat) && Number.isFinite(lm.v.lon)) loc = lm.v;
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   } catch (err) {
     storageOk = false;
