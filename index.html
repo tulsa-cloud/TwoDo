@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TwoDo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TwoDo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1514" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#1B2523; --muted:#6A7774; --line:#DCE3E1;
+  --accent:#2F6F68; --accent-ink:#FFFFFF; --danger:#B8433B;
+  --p-high:#C2453D; --p-med:#C79A2B; --p-low:#6B8FA3;
+  --tab-h:60px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1514; --surface:#182120; --ink:#E6EEEC; --muted:#8FA09C; --line:#26312F;
+    --accent:#6FB8AE; --accent-ink:#0B1311; --danger:#E27A70;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:manipulation}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+#scroll{position:fixed;inset:0 0 calc(var(--tab-h) + env(safe-area-inset-bottom)) 0;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 18px) 28px calc(env(safe-area-inset-left) + 18px)}
+.wrap{max-width:620px;margin:0 auto}
+h1{font-size:34px;line-height:1.1;margin:6px 0 2px;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 18px}
+.wx{display:flex;flex-wrap:wrap;gap:2px 16px;background:var(--surface);border-radius:14px;padding:11px 14px;margin-bottom:14px;font-size:15px;color:var(--muted)}
+.wx:empty{display:none}
+.wx b{color:var(--ink);font-size:17px}
+.quick{display:flex;gap:8px;margin-bottom:22px}
+.quick input{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  padding:0 14px;font-size:16px;outline:none}
+.quick input:focus,.panel input:focus,.panel textarea:focus,.panel select:focus{border-color:var(--accent)}
+.quick button{height:48px;min-width:64px;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+h2{font-size:15px;font-weight:600;color:var(--muted);margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}
+h2.over{color:var(--danger)}
+h2 .n{font-weight:400;opacity:.8}
+.list{background:var(--surface);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:flex-start;min-height:56px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.chk{flex:none;width:52px;height:56px;display:grid;place-items:center}
+.chk i{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.chk i svg{width:14px;height:14px;stroke:var(--accent-ink);stroke-width:3;fill:none;opacity:0;transition:opacity .15s}
+.done .chk i{background:var(--accent);border-color:var(--accent)}
+.done .chk i svg{opacity:1}
+.body{flex:1;min-width:0;padding:11px 16px 11px 0;min-height:56px;text-align:left}
+.title{display:block;overflow-wrap:anywhere}
+.done .title{text-decoration:line-through;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px;color:var(--muted);margin-top:2px}
+.meta:empty{display:none}
+.meta .due.late{color:var(--danger)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.empty{padding:26px 18px;text-align:center;color:var(--muted)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.tab{flex:1;height:var(--tab-h);font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--accent)}
+.fab{flex:none;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin:0 6px;transform:translateY(-8px);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.fab svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.4);animation:fade .2s}
+.panel{position:relative;width:100%;max-width:620px;margin:0 auto;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg);border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);animation:up .25s ease-out}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.panel input,.panel textarea,.panel select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:12px 14px;font-size:16px;outline:none;margin-bottom:12px;-webkit-appearance:none;appearance:none}
+.panel textarea{resize:none;min-height:84px}
+.panel select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.panel #f-title{font-weight:600}
+.lbl{font-size:13px;color:var(--muted);margin:2px 2px 6px}
+.dline{display:flex;gap:8px}
+.dline input{flex:1;min-width:0}
+.dline button{height:48px;padding:0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.seg button.on{border-color:var(--accent);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent)}
+.chips button{font-size:15px;padding:0 2px}
+.big{display:flex;align-items:center;justify-content:center;width:100%;height:52px;margin-top:10px;border-radius:14px;font-weight:600;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.big.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.big.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.card{background:var(--surface);border-radius:16px;padding:16px;margin-bottom:18px}
+.card p{margin:0 0 6px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 12px;margin-bottom:18px}
+.bh{font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--accent);margin-bottom:6px}
+.br{display:flex;gap:12px;padding:5px 0;font-size:15px;line-height:1.35}
+.bl{flex:none;width:68px;color:var(--muted);font-size:13px;padding-top:2px}
+.ins{margin:8px 0 0;padding:10px 0 0 18px;border-top:1px solid var(--line);font-size:15px}
+.ins li{margin:3px 0}
+.copybox{width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:12px;font-size:16px}
+.ev{display:flex;gap:12px;align-items:baseline;padding:10px 16px;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.et{flex:none;width:58px;color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums}
+.en{flex:1;min-width:0;overflow-wrap:anywhere}
+.en small{display:block;color:var(--muted);font-size:13px}
+.evl{margin-bottom:8px}
+.note{color:var(--muted);font-size:14px;margin:6px 2px 0}
+.note.warn{color:var(--accent);font-weight:600}
+.status{margin:14px 2px 0;font-size:15px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.wknav{display:flex;align-items:center;gap:6px;margin:6px 0 10px}
+.wknav span{flex:1;text-align:center;color:var(--muted)}
+.wknav button{min-width:44px;height:44px;border-radius:12px;background:var(--surface);font-size:24px;line-height:1;padding:0 10px}
+.wknav .wnow{font-size:14px;color:var(--accent)}
+.dayh{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.dayh h2{margin:0}
+.day.now h2{color:var(--accent)}
+.dadd{width:44px;height:44px;display:grid;place-items:center;color:var(--accent);font-size:28px;line-height:1}
+.slim{padding:0 2px 4px;font-size:14px;color:var(--muted)}
+.mv{flex:none;width:48px;height:56px;display:grid;place-items:center;color:var(--muted)}
+.mv svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mt{font-weight:600;margin:0 2px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 16px;border-top:1px solid var(--line);text-align:left}
+.opt:first-child{border-top:0}
+.opt small{color:var(--muted)}
+.opt.on{color:var(--accent);font-weight:600}
+.actions{display:flex;gap:10px;margin-top:6px}
+.actions button{flex:1;height:50px;border-radius:14px;font-weight:600}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.danger{background:var(--surface);color:var(--danger);border:1px solid var(--line)}
+.danger.arm{background:var(--danger);color:#fff;border-color:var(--danger)}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.backdrop,.panel{animation:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="scroll"><div class="wrap" id="app"></div></main>
+
+<nav class="tabbar" aria-label="Views">
+  <button class="tab on" data-view="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Today</button>
+  <button class="tab" data-view="week"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Week</button>
+  <button class="fab" id="fab" aria-label="New task"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="tab" data-view="all"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>All tasks</button>
+  <button class="tab" data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Settings</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="backdrop" id="backdrop"></div>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="grab"></div>
+    <input id="f-title" placeholder="Task" enterkeyhint="done" maxlength="200" aria-label="Title">
+    <textarea id="f-notes" placeholder="Notes (optional)" aria-label="Notes"></textarea>
+    <div class="lbl">Due</div>
+    <div class="seg chips" id="f-chips"><button type="button" data-d="today">Today</button><button type="button" data-d="tomorrow">Tomorrow</button><button type="button" data-d="weekend">Weekend</button><button type="button" data-d="none">No date</button></div>
+    <input type="date" id="f-due" aria-label="Pick a date">
+    <div class="lbl">Priority</div>
+    <div class="seg" id="f-pri"><button type="button" data-p="low">Low</button><button type="button" data-p="medium">Medium</button><button type="button" data-p="high">High</button></div>
+    <div class="lbl">Category</div>
+    <select id="f-cat" aria-label="Category"></select>
+    <input id="f-newcat" placeholder="New category name" maxlength="30" hidden>
+    <div class="actions"><button type="button" class="danger" id="f-del">Delete</button><button type="submit" class="primary">Save</button></div>
+  </form>
+</div>
+
+<div class="sheet" id="msheet" hidden>
+  <div class="backdrop" id="mback"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="lbl">Move to another day</div>
+    <div class="mt" id="mtitle"></div>
+    <div class="list" id="mopts"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const PRI = {high:3, medium:2, low:1};
+const DOT = {high:'var(--p-high)', medium:'var(--p-med)', low:'var(--p-low)'};
+let db, tasks = [], cats = ['Home','Work','Personal','Errands'], view = 'today', weekOff = 0, moving = null, lastBackup = 0, importMsg = '', pending = null, undoInfo = null, events = [], shareText = '', editing = null, pri = 'medium', storageOk = true;
+
+/* ---------- storage (IndexedDB) ---------- */
+const open = () => new Promise((res, rej) => {
+  const r = indexedDB.open('organiser', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('tasks', {keyPath:'id'}); r.result.createObjectStore('meta', {keyPath:'k'}); };
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+});
+const tx = (store, mode, fn) => new Promise((res, rej) => {
+  const t = db.transaction(store, mode), out = fn(t.objectStore(store));
+  t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+});
+const saveTask = t => storageOk && tx('tasks','readwrite',s => s.put(t)).catch(fail);
+const removeTask = id => storageOk && tx('tasks','readwrite',s => s.delete(id)).catch(fail);
+const saveCats = () => storageOk && tx('meta','readwrite',s => s.put({k:'cats', v:cats})).catch(fail);
+function fail(){ alert('Couldn\u2019t save to this device. Your last change may be lost.'); }
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const parse = s => { const [a,b,c] = s.split('-').map(Number); return new Date(a, b-1, c); };
+const diff = s => Math.round((parse(s) - parse(today())) / 864e5);
+function label(s){
+  if (!s) return 'No date';
+  const d = diff(s);
+  if (d === 0) return 'Today'; if (d === 1) return 'Tomorrow'; if (d === -1) return 'Yesterday';
+  return parse(s).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
+}
+function weekStart(off){ const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + off * 7); return d; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ---------- rendering ---------- */
+const CHECK = '<svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg>';
+const MV = '<button class="mv" aria-label="Move to another day"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg></button>';
+function rowHtml(t, showDue, mv){
+  const late = !t.done && t.due && diff(t.due) < 0;
+  const due = t.due && (showDue || late) ? `<span class="due${late?' late':''}">${label(t.due)}</span>` : '';
+  const hasNotes = t.notes ? '<span>Notes</span>' : '';
+  return `<div class="row${t.done?' done':''}" data-id="${t.id}">
+    <button class="chk" aria-label="${t.done?'Mark not done':'Mark done'}"><i>${CHECK}</i></button>
+    <button class="body"><span class="title">${esc(t.title)}</span>
+      <span class="meta"><span><span class="dot" style="background:${DOT[t.priority]}"></span>${t.priority[0].toUpperCase()+t.priority.slice(1)}</span><span>${esc(t.category)}</span>${due}${hasNotes}</span>
+    </button>${mv ? MV : ''}</div>`;
+}
+const sortOpen = (a,b) => (PRI[b.priority]-PRI[a.priority]) || (a.created-b.created);
+function section(title, items, cls, showDue){
+  if (!items.length) return '';
+  return `<h2 class="${cls||''}">${title}<span class="n">${items.length}</span></h2><div class="list">${items.map(t => rowHtml(t, showDue)).join('')}</div>`;
+}
+function render(){
+  const t0 = today(), open = tasks.filter(t => !t.done);
+  const d = new Date(), app = $('#app');
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  if (view === 'today'){
+    const over = open.filter(t => t.due && t.due < t0).sort((a,b) => a.due.localeCompare(b.due) || sortOpen(a,b));
+    const due = open.filter(t => t.due === t0).sort(sortOpen);
+    const done = tasks.filter(t => t.done && t.doneAt && ymd(new Date(t.doneAt)) === t0).sort((a,b) => b.doneAt - a.doneAt);
+    const left = over.length + due.length;
+    app.innerHTML = `<h1>${d.toLocaleDateString(undefined,{weekday:'long'})}</h1>
+      <p class="sub">${d.toLocaleDateString(undefined,{day:'numeric',month:'long'})}, ${left ? left + (left===1?' task':' tasks') + ' to do' : 'nothing left to do'}</p>
+      <section class="brief" id="brief">${briefHtml()}</section>
+      <form class="quick" id="quick"><input id="q" placeholder="Add a task for today" enterkeyhint="done" maxlength="200" aria-label="Quick add"><button>Add</button></form>
+      ${schedule(t0)}${section('Overdue', over, 'over')}${section('Due today', due)}${section('Done today', done)}
+      ${!left && !done.length && !events.some(e => e.date === t0) ? '<div class="list"><div class="empty">Nothing due today. Add a task above or tap + for more options.</div></div>' : ''}`;
+    $('#quick').onsubmit = quickAdd;
+    showWx();
+  } else if (view === 'week'){
+    const start = weekStart(weekOff), days = [...Array(7)].map((_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+    const f = d => d.toLocaleDateString(undefined, {day:'numeric', month:'short'});
+    const title = weekOff === 0 ? 'This week' : weekOff === 1 ? 'Next week' : weekOff === -1 ? 'Last week' : 'Week of ' + f(start);
+    app.innerHTML = `<h1>${title}</h1>
+      <div class="wknav"><button data-wk="-1" aria-label="Previous week">\u2039</button><span>${f(start)} \u2013 ${f(days[6])}</span>${weekOff ? '<button class="wnow" data-wk="0">This week</button>' : ''}<button data-wk="1" aria-label="Next week">\u203A</button></div>` +
+      days.map(d => {
+        const k = ymd(d), items = tasks.filter(t => t.due === k).sort((a, b) => (a.done - b.done) || sortOpen(a, b));
+        const name = d.toLocaleDateString(undefined, {weekday:'short', day:'numeric'});
+        return `<div class="day${k === t0 ? ' now' : ''}"><div class="dayh"><h2>${name}<span class="n">${items.length || ''}</span></h2><button class="dadd" data-d="${k}" aria-label="Add task on ${name}">+</button></div>` +
+          evHtml(k) + (items.length ? `<div class="list">${items.map(t => rowHtml(t, false, true)).join('')}</div>` : (events.some(e => e.date === k) ? '' : '<div class="slim">Nothing planned</div>')) + '</div>';
+      }).join('');
+  } else if (view === 'settings'){
+    const age = lastBackup ? Math.floor((Date.now() - lastBackup) / 864e5) : null;
+    const bk = lastBackup ? 'Last backup: ' + new Date(lastBackup).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'}) + (age > 0 ? ` (${age} ${age === 1 ? 'day' : 'days'} ago)` : '') : 'You haven\u2019t backed up yet.';
+    app.innerHTML = `<h1>Settings</h1><p class="sub">${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'} saved on this iPhone</p>
+      ${pendingCard()}
+      <h2>Back up and restore</h2>
+      <p class="note${!lastBackup || age >= 7 ? ' warn' : ''}">${bk}</p>
+      <p class="note">Your tasks live only on this iPhone. Back up weekly, and before you clear Safari data or remove the app.</p>
+      <button class="big primary" data-act="export">Export backup</button>
+      <label class="big" for="impfile">Import from file</label>
+      <input type="file" id="impfile" class="vh" accept=".json,application/json">
+      <p class="note">Import adds new tasks and leaves tasks already here unchanged, so importing the same file twice is safe.</p>
+      <h2>Replace this week</h2>
+      <p class="note">Swaps every task due ${weekLabel()} for the tasks in a file that fall on those days. Nothing outside this week changes, and you confirm before anything is removed.</p>
+      <label class="big" for="repfile">Replace this week from file</label>
+      <input type="file" id="repfile" class="vh" accept=".json,application/json">
+      ${undoInfo ? '<button class="big" data-act="rep-undo">Undo last replace</button>' : ''}
+      <h2>Calendar and reminders</h2>
+      <p class="note">Run your iPhone Shortcut, then paste its output here. Reminders arrive as tasks and calendar events appear on Today and Week. Each paste replaces the events stored here. ${events.length} upcoming ${events.length === 1 ? 'event' : 'events'} loaded.</p>
+      <button class="big primary" data-act="paste">Paste from clipboard</button>
+      <h2>Plan with Claude</h2>
+      <p class="note">Copies your open tasks and upcoming events as plain text to paste into a chat, for planning help or a Gmail sweep that fits around your week.</p>
+      <button class="big" data-act="copyweek">Copy my week</button>
+      ${shareText ? `<textarea class="copybox" readonly rows="8">${esc(shareText)}</textarea>` : ''}
+      ${importMsg ? `<p class="status">${esc(importMsg)}</p>` : ''}`;
+  } else {
+    const groups = {};
+    open.forEach(t => (groups[t.due || '~'] = groups[t.due || '~'] || []).push(t));
+    const keys = Object.keys(groups).sort();
+    app.innerHTML = `<h1>All tasks</h1><p class="sub">${open.length} open</p>` +
+      (keys.map(k => section(k === '~' ? 'No date' : label(k), groups[k].sort(sortOpen), k !== '~' && k < t0 ? 'over' : '', false)).join('') ||
+       '<div class="list"><div class="empty">No open tasks. Tap + to add one.</div></div>');
+  }
+}
+
+/* ---------- actions ---------- */
+function quickAdd(e){
+  e.preventDefault();
+  const el = $('#q'), title = el.value.trim();
+  if (!title) return;
+  const t = {id:uid(), title, notes:'', due:today(), priority:'medium', category: cats.includes('Personal') ? 'Personal' : cats[0], done:false, doneAt:null, created:Date.now()};
+  tasks.push(t); saveTask(t); render(); $('#q').focus();
+}
+function toggle(id){
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  t.done = !t.done; t.doneAt = t.done ? Date.now() : null;
+  saveTask(t); render();
+}
+
+/* ---------- edit sheet ---------- */
+function fillCats(sel){
+  $('#f-cat').innerHTML = cats.map(c => `<option${c===sel?' selected':''}>${esc(c)}</option>`).join('') + '<option value="__new">New category\u2026</option>';
+  $('#f-newcat').hidden = true; $('#f-newcat').value = '';
+}
+function setPri(p){ pri = p; document.querySelectorAll('#f-pri button').forEach(b => b.classList.toggle('on', b.dataset.p === p)); }
+function openSheet(t, due){
+  editing = t || null;
+  $('#f-title').value = t ? t.title : '';
+  $('#f-notes').value = t ? t.notes : '';
+  $('#f-due').value = t ? (t.due || '') : (due !== undefined ? due : (view === 'today' || view === 'week' ? today() : ''));
+  syncChips();
+  setPri(t ? t.priority : 'medium');
+  fillCats(t ? t.category : (cats.includes('Personal') ? 'Personal' : cats[0]));
+  const del = $('#f-del'); del.hidden = !t; del.classList.remove('arm'); del.textContent = 'Delete';
+  $('#sheet').hidden = false;
+  if (!t) setTimeout(() => $('#f-title').focus(), 50);
+}
+const closeSheet = () => { $('#sheet').hidden = true; document.activeElement && document.activeElement.blur(); };
+
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const title = $('#f-title').value.trim();
+  if (!title){ $('#f-title').focus(); return; }
+  let cat = $('#f-cat').value;
+  if (cat === '__new'){
+    const n = $('#f-newcat').value.trim();
+    if (!n){ $('#f-newcat').focus(); return; }
+    cat = cats.find(c => c.toLowerCase() === n.toLowerCase()) || n;
+    if (!cats.includes(cat)){ cats.push(cat); saveCats(); }
+  }
+  const data = {title, notes:$('#f-notes').value.trim(), due:$('#f-due').value || null, priority:pri, category:cat};
+  if (editing){ Object.assign(editing, data); saveTask(editing); }
+  else { const t = {id:uid(), done:false, doneAt:null, created:Date.now(), ...data}; tasks.push(t); saveTask(t); }
+  closeSheet(); render();
+};
+$('#f-del').onclick = e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent = 'Tap again to delete'; return; }
+  tasks = tasks.filter(t => t !== editing); removeTask(editing.id); closeSheet(); render();
+};
+$('#f-cat').onchange = e => { const n = e.target.value === '__new'; $('#f-newcat').hidden = !n; if (n) $('#f-newcat').focus(); };
+function dueFor(k){
+  const d = new Date();
+  if (k === 'none') return '';
+  if (k === 'tomorrow') d.setDate(d.getDate() + 1);
+  if (k === 'weekend'){ const w = d.getDay(); if (w !== 0 && w !== 6) d.setDate(d.getDate() + 6 - w); }
+  return ymd(d);
+}
+function syncChips(){ const v = $('#f-due').value; document.querySelectorAll('#f-chips button').forEach(b => b.classList.toggle('on', dueFor(b.dataset.d) === v)); }
+$('#f-chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#f-due').value = dueFor(b.dataset.d); syncChips(); };
+$('#f-due').onchange = syncChips;
+$('#f-pri').onclick = e => { const b = e.target.closest('button'); if (b) setPri(b.dataset.p); };
+$('#backdrop').onclick = closeSheet;
+$('#fab').onclick = () => openSheet(null);
+const closeMove = () => { $('#msheet').hidden = true; moving = null; };
+function openMove(id){
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  moving = t;
+  const t0 = today(), start = weekStart(weekOff);
+  const keys = [...Array(7)].map((_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return ymd(d); });
+  const tag = k => k === t0 ? 'Today' : diff(k) === 1 ? 'Tomorrow' : '';
+  let html = keys.map(k => `<button class="opt${k === t.due ? ' on' : ''}" data-k="${k}"><span>${parse(k).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'})}</span><small>${tag(k)}</small></button>`).join('');
+  if (t.due){ const w = parse(t.due); w.setDate(w.getDate() + 7); html += `<button class="opt" data-k="${ymd(w)}"><span>A week later</span><small>${label(ymd(w))}</small></button>`; }
+  html += `<button class="opt${t.due ? '' : ' on'}" data-k=""><span>No date</span></button>`;
+  $('#mtitle').textContent = t.title;
+  $('#mopts').innerHTML = html;
+  $('#msheet').hidden = false;
+}
+$('#mopts').onclick = e => {
+  const b = e.target.closest('.opt'); if (!b || !moving) return;
+  const t = moving; t.due = b.dataset.k || null; saveTask(t); closeMove(); render();
+};
+$('#mback').onclick = closeMove;
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#sheet').hidden) closeSheet();
+  if (!$('#msheet').hidden) closeMove();
+});
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { view = b.dataset.view; importMsg = ''; pending = null; shareText = ''; render(); $('#scroll').scrollTop = 0; });
+$('#app').addEventListener('change', e => {
+  if (e.target.id === 'impfile') importFile(e.target.files[0]);
+  else if (e.target.id === 'repfile') replaceFile(e.target.files[0]);
+});
+$('#app').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]');
+  if (act){
+    const a = act.dataset.act;
+    if (a === 'export') exportData();
+    else if (a === 'rep-confirm') applyReplace();
+    else if (a === 'rep-cancel'){ pending = null; render(); }
+    else if (a === 'rep-undo') undoReplace();
+    else if (a === 'paste') pasteImport();
+    else if (a === 'copyweek') copyWeek();
+    return;
+  }
+  const nav = e.target.closest('[data-wk]');
+  if (nav){ weekOff = nav.dataset.wk === '0' ? 0 : weekOff + Number(nav.dataset.wk); render(); $('#scroll').scrollTop = 0; return; }
+  const add = e.target.closest('.dadd'); if (add){ openSheet(null, add.dataset.d); return; }
+  const row = e.target.closest('.row'); if (!row) return;
+  if (e.target.closest('.mv')){ openMove(row.dataset.id); return; }
+  if (e.target.closest('.chk')) toggle(row.dataset.id);
+  else openSheet(tasks.find(t => t.id === row.dataset.id));
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#sheet').hidden){ render(); loadWx(); } });
+
+/* ---------- backup: export and import (JSON) ---------- */
+async function exportData(){
+  const data = {app:'organiser', version:1, exported:new Date().toISOString(), cats, tasks};
+  const name = 'twodo-backup-' + today() + '.json';
+  const file = new File([JSON.stringify(data, null, 2)], name, {type:'application/json'});
+  try {
+    if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:name});
+    else {
+      const url = URL.createObjectURL(file), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    importMsg = 'Couldn\u2019t export the backup. Try again.'; render(); return;
+  }
+  lastBackup = Date.now();
+  if (storageOk) tx('meta','readwrite',s => s.put({k:'lastBackup', v:lastBackup})).catch(() => {});
+  importMsg = 'Backup exported. Save it to Files or iCloud Drive so it\u2019s kept off this phone.';
+  render();
+}
+async function importFile(f){
+  if (!f) return;
+  const say = m => { importMsg = m; render(); };
+  if (f.size > 5e6) return say('That file is too large to be a task backup. Nothing was imported.');
+  let data;
+  try { data = JSON.parse(await f.text()); } catch (e) { return say('That file isn\u2019t valid JSON. Nothing was imported.'); }
+  const evs = data && !Array.isArray(data) && Array.isArray(data.events) ? data.events : null;
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.tasks) ? data.tasks : (evs ? [] : null));
+  if (!list) return say('No tasks or events found in that file. It should be a list of tasks or a backup from this app.');
+  const have = new Set(tasks.map(t => t.id)), fresh = [];
+  let skipped = 0, bad = 0, catsChanged = false;
+  const addCat = c => { if (!cats.some(x => x.toLowerCase() === c.toLowerCase())){ cats.push(c); catsChanged = true; } };
+  if (data && !Array.isArray(data) && Array.isArray(data.cats)) data.cats.forEach(c => typeof c === 'string' && c.trim() && addCat(c.trim().slice(0, 30)));
+  const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && ymd(parse(s)) === s;
+  for (const r of list){
+    if (!r || typeof r.title !== 'string' || !r.title.trim()){ bad++; continue; }
+    const id = typeof r.id === 'string' && r.id ? r.id.slice(0, 80) : hid(r);
+    if (have.has(id)){ skipped++; continue; }
+    let cat = typeof r.category === 'string' && r.category.trim() ? r.category.trim().slice(0, 30) : 'Personal';
+    const ex = cats.find(x => x.toLowerCase() === cat.toLowerCase());
+    if (ex) cat = ex; else addCat(cat);
+    const created = Number.isFinite(r.created) ? r.created : Date.now(), done = r.done === true;
+    const t = {id, title:r.title.trim().slice(0, 200), notes: typeof r.notes === 'string' ? r.notes.trim().slice(0, 5000) : '',
+      due: validDate(r.due) ? r.due : null, priority: ['low','medium','high'].includes(r.priority) ? r.priority : 'medium',
+      category:cat, done, doneAt: done ? (Number.isFinite(r.doneAt) ? r.doneAt : created) : null, created};
+    tasks.push(t); have.add(id); fresh.push(t);
+  }
+  if (storageOk && fresh.length){ try { await tx('tasks','readwrite',s => { fresh.forEach(t => s.put(t)); }); } catch (e) { fail(); } }
+  if (catsChanged) saveCats();
+  const evN = evs ? await setEvents(evs) : null;
+  const parts = [`Imported ${fresh.length} ${fresh.length === 1 ? 'task' : 'tasks'}.`];
+  if (evN !== null) parts.push(`Calendar updated with ${evN} upcoming ${evN === 1 ? 'event' : 'events'}.`);
+  if (skipped) parts.push(`${skipped} already here, left unchanged.`);
+  if (bad) parts.push(`${bad} skipped for having no title.`);
+  say(parts.join(' '));
+}
+
+/* ---------- replace this week (confirm + undo) ---------- */
+const weekKeys = () => { const s = weekStart(0), e = new Date(s); e.setDate(s.getDate() + 6); return [ymd(s), ymd(e)]; };
+const inWeek = d => { const [a, b] = weekKeys(); return !!d && d >= a && d <= b; };
+function weekLabel(){
+  const [a, b] = weekKeys(), f = k => parse(k).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
+  return f(a) + ' to ' + f(b);
+}
+const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && ymd(parse(s)) === s;
+function normTask(r){
+  if (!r || typeof r.title !== 'string' || !r.title.trim()) return null;
+  const created = Number.isFinite(r.created) ? r.created : Date.now(), done = r.done === true;
+  return {id: typeof r.id === 'string' && r.id ? r.id.slice(0, 80) : uid(), title:r.title.trim().slice(0, 200),
+    notes: typeof r.notes === 'string' ? r.notes.trim().slice(0, 5000) : '', due: isDate(r.due) ? r.due : null,
+    priority: ['low','medium','high'].includes(r.priority) ? r.priority : 'medium',
+    category: typeof r.category === 'string' && r.category.trim() ? r.category.trim().slice(0, 30) : 'Personal',
+    done, doneAt: done ? (Number.isFinite(r.doneAt) ? r.doneAt : created) : null, created};
+}
+function pendingCard(){
+  if (!pending) return '';
+  const n = (c, s, p) => c + ' ' + (c === 1 ? s : p);
+  return `<div class="card"><p><b>Replace this week?</b></p>
+    <p>This removes ${n(pending.removing.length, 'task', 'tasks')} due ${weekLabel()} and adds ${n(pending.incoming.length, 'task', 'tasks')} from the file.</p>
+    ${pending.outside ? `<p class="note">${n(pending.outside, 'task', 'tasks')} in the file fall outside this week and will be ignored.</p>` : ''}
+    <p class="note">Export a backup first if you\u2019re unsure. You can undo this straight afterwards.</p>
+    <button class="big danger" data-act="rep-confirm">Replace this week</button>
+    <button class="big" data-act="rep-cancel">Cancel</button></div>`;
+}
+async function replaceFile(f){
+  if (!f) return;
+  const say = m => { importMsg = m; render(); };
+  pending = null;
+  if (f.size > 5e6) return say('That file is too large to be a task backup. Nothing was changed.');
+  let data;
+  try { data = JSON.parse(await f.text()); } catch (e) { return say('That file isn\u2019t valid JSON. Nothing was changed.'); }
+  const list = Array.isArray(data) ? data : (data && Array.isArray(data.tasks) ? data.tasks : null);
+  if (!list) return say('No tasks found in that file. Nothing was changed.');
+  const incoming = [], seen = new Set();
+  let outside = 0;
+  for (const r of list){
+    const t = normTask(r);
+    if (!t) continue;
+    if (!inWeek(t.due)){ outside++; continue; }
+    if (seen.has(t.id)) continue;
+    seen.add(t.id); incoming.push(t);
+  }
+  const removing = tasks.filter(t => inWeek(t.due));
+  if (!incoming.length && !removing.length) return say('Nothing to replace: no tasks due this week here or in the file.');
+  importMsg = ''; pending = {incoming, removing, outside}; render();
+}
+async function applyReplace(){
+  const p = pending; if (!p) return;
+  pending = null;
+  const drop = new Set([...p.removing.map(t => t.id), ...p.incoming.map(t => t.id)]);
+  const removed = tasks.filter(t => drop.has(t.id));
+  let catsChanged = false;
+  p.incoming.forEach(t => {
+    const ex = cats.find(x => x.toLowerCase() === t.category.toLowerCase());
+    if (ex) t.category = ex; else { cats.push(t.category); catsChanged = true; }
+  });
+  tasks = tasks.filter(t => !drop.has(t.id)).concat(p.incoming);
+  if (storageOk){ try { await tx('tasks','readwrite',s => { removed.forEach(t => s.delete(t.id)); p.incoming.forEach(t => s.put(t)); }); } catch (e) { fail(); } }
+  if (catsChanged) saveCats();
+  undoInfo = {removed, added: p.incoming.map(t => t.id)};
+  importMsg = `Replaced this week: removed ${p.removing.length}, added ${p.incoming.length}.`;
+  render();
+}
+async function undoReplace(){
+  const u = undoInfo; if (!u) return;
+  undoInfo = null;
+  const added = new Set(u.added);
+  tasks = tasks.filter(t => !added.has(t.id)).concat(u.removed);
+  if (storageOk){ try { await tx('tasks','readwrite',s => { u.added.forEach(id => s.delete(id)); u.removed.forEach(t => s.put(t)); }); } catch (e) { fail(); } }
+  importMsg = 'Undone. The tasks that were replaced are back.';
+  render();
+}
+
+/* ---------- calendar events + reminders pushed from the iPhone ---------- */
+function hid(r){
+  const s = r.title.trim().toLowerCase() + '|' + (isDate(r.due) ? r.due : '');
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return 'i-' + (h >>> 0).toString(36);
+}
+async function setEvents(list){
+  const t0 = today(), ok = [];
+  const tm = v => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : '';
+  for (const e of list.slice(0, 500)){
+    if (!e || typeof e.title !== 'string' || !e.title.trim() || !isDate(e.date) || e.date < t0) continue;
+    ok.push({title:e.title.trim().slice(0, 120), date:e.date, time:tm(e.time), end:tm(e.end), allDay: e.allDay === true || !tm(e.time), calendar: typeof e.calendar === 'string' ? e.calendar.trim().slice(0, 40) : ''});
+  }
+  ok.sort((a, b) => a.date.localeCompare(b.date) || (a.allDay === b.allDay ? a.time.localeCompare(b.time) : (a.allDay ? -1 : 1)));
+  events = ok;
+  if (storageOk){ try { await tx('meta','readwrite',s => s.put({k:'events', v:ok})); } catch (e) {} }
+  return ok.length;
+}
+function evHtml(k){
+  const L = events.filter(e => e.date === k);
+  return L.length ? `<div class="list evl">${L.map(e => `<div class="ev"><span class="et">${e.allDay ? 'All day' : e.time}</span><span class="en">${esc(e.title)}${e.calendar ? `<small>${esc(e.calendar)}</small>` : ''}</span></div>`).join('')}</div>` : '';
+}
+const schedule = k => { const n = events.filter(e => e.date === k).length; return n ? `<h2>Schedule<span class="n">${n}</span></h2>${evHtml(k)}` : ''; };
+async function pasteImport(){
+  let txt = '';
+  try { txt = await navigator.clipboard.readText(); } catch (e) {}
+  if (!txt || !txt.trim()){ importMsg = 'Couldn\u2019t read anything from the clipboard. Run the Shortcut again, or save its output to Files and use Import from file.'; render(); return; }
+  await importFile(new File([txt], 'clipboard.json', {type:'application/json'}));
+}
+
+/* ---------- morning brief + copy my week ---------- */
+const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const fmtMin = m => { const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + (h >= 12 ? 'pm' : 'am'); };
+function briefHtml(){
+  const now = new Date(), hr = now.getHours(), nowMin = hr * 60 + now.getMinutes(), t0 = today();
+  const part = hr < 12 ? 'Morning' : hr < 18 ? 'Afternoon' : 'Evening';
+  const open = tasks.filter(t => !t.done);
+  const over = open.filter(t => t.due && t.due < t0).sort((a, b) => a.due.localeCompare(b.due));
+  const due = open.filter(t => t.due === t0);
+  const todays = events.filter(e => e.date === t0);
+  const pool = over.concat(due).sort((a, b) => (PRI[b.priority] - PRI[a.priority]) || a.due.localeCompare(b.due));
+  const rows = [], ins = [];
+  let rain = null;
+  if (wx){
+    const c = wx.current, d = wx.daily, hi = d.temperature_2m_max[0], lo = d.temperature_2m_min[0];
+    rain = d.precipitation_probability_max[0];
+    const tip = rain != null && rain >= 50 ? ' Take an umbrella.' : hi >= 25 ? ' Warm day, think sun protection.' : lo <= 8 ? ' Cold start, dress in layers.' : '';
+    rows.push(['Weather', `${Math.round(c.temperature_2m)}\u00B0 ${wxText(c.weather_code)}, high ${Math.round(hi)}\u00B0, low ${Math.round(lo)}\u00B0` + (rain != null ? `, ${rain}% rain.` : '.') + tip]);
+  }
+  if (!events.length) rows.push(['Calendar', 'No calendar data yet. Paste from your Shortcut in Settings.']);
+  else if (!todays.length) rows.push(['Calendar', 'No events today.']);
+  else {
+    const timed = todays.filter(e => !e.allDay), nxt = timed.find(e => toMin(e.time) >= nowMin);
+    rows.push(['Calendar', `${todays.length} ${todays.length === 1 ? 'event' : 'events'} today.` + (nxt ? ` Next: ${fmtMin(toMin(nxt.time))} ${nxt.title}` : timed.length ? ' Nothing more timed today.' : '')]);
+  }
+  rows.push(['Tasks', pool.length ? `${over.length} overdue, ${due.length} due today. Start with: ${pool[0].title}` : 'Nothing due today.']);
+  if (over[0]){ const n = -diff(over[0].due); if (n >= 3) ins.push(`\u201C${over[0].title}\u201D has been overdue for ${n} days. Do it, reschedule it, or delete it.`); }
+  const iv = todays.filter(e => !e.allDay && e.end && toMin(e.end) > toMin(e.time)).map(e => [toMin(e.time), toMin(e.end)]).sort((a, b) => a[0] - b[0]);
+  const merged = []; let booked = 0;
+  iv.forEach(([s0, e0]) => { const l = merged[merged.length - 1]; if (l && s0 <= l[1]) l[1] = Math.max(l[1], e0); else merged.push([s0, e0]); });
+  merged.forEach(([s0, e0]) => booked += e0 - s0);
+  if (pool.length >= 7 || (booked >= 300 && pool.length >= 3)) ins.push('Busy day. Consider moving lower-priority tasks to tomorrow.');
+  if (rain != null && rain >= 50 && due.some(t => t.category === 'Errands')) ins.push('Rain is likely and you have errands today. Batch them before it sets in, or move them.');
+  else if (rain != null && rain < 20 && due.some(t => t.category === 'Home')) ins.push('Dry day ahead. If any Home tasks are outdoors, today suits them.');
+  if (merged.length){
+    const end = 1080; let cur = Math.max(480, nowMin), best = [0, 0];
+    for (const [s0, e0] of merged){
+      if (e0 <= cur) continue;
+      const g = Math.min(s0, end) - cur;
+      if (g > best[1] - best[0]) best = [cur, cur + g];
+      cur = Math.max(cur, e0);
+    }
+    if (cur < end && end - cur > best[1] - best[0]) best = [cur, end];
+    if (best[1] - best[0] >= 30) ins.push(`Booked about ${(booked / 60).toFixed(1)}h. Longest free stretch: ${fmtMin(best[0])} to ${fmtMin(best[1])}.`);
+  }
+  const tm = new Date(); tm.setDate(tm.getDate() + 1); const k1 = ymd(tm);
+  const tt = open.filter(t => t.due === k1).length, te = events.filter(e => e.date === k1).length;
+  if ((tt || te) && (!pool.length || hr >= 17)) ins.push(`Tomorrow: ${tt} ${tt === 1 ? 'task' : 'tasks'}, ${te} ${te === 1 ? 'event' : 'events'}.`);
+  if (!ins.length && !pool.length && !todays.length) ins.push('A clear day. Pick one thing from All tasks to get ahead.');
+  return `<div class="bh">${part} brief</div>` + rows.map(r => `<div class="br"><span class="bl">${r[0]}</span><span>${esc(r[1])}</span></div>`).join('') +
+    (ins.length ? `<ul class="ins">${ins.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+}
+async function copyWeek(){
+  const t0 = today(), open = tasks.filter(t => !t.done);
+  const L = ['TwoDo snapshot, ' + new Date().toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'}), ''];
+  const fmt = t => `- ${t.title} [${t.priority}, ${t.category}]`;
+  const over = open.filter(t => t.due && t.due < t0).sort((a, b) => a.due.localeCompare(b.due));
+  if (over.length){ L.push('Overdue:'); over.forEach(t => L.push(fmt(t) + ' due ' + t.due)); L.push(''); }
+  for (let i = 0; i < 7; i++){
+    const d = new Date(); d.setDate(d.getDate() + i);
+    const k = ymd(d), ev = events.filter(e => e.date === k), ts = open.filter(t => t.due === k).sort(sortOpen);
+    if (!ev.length && !ts.length) continue;
+    L.push(d.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'}) + (i === 0 ? ' (today)' : '') + ':');
+    ev.forEach(e => L.push(`- Event ${e.allDay ? 'all day' : e.time + (e.end ? '-' + e.end : '')}: ${e.title}`));
+    ts.forEach(t => L.push(fmt(t)));
+    L.push('');
+  }
+  const und = open.filter(t => !t.due);
+  if (und.length){ L.push('No date:'); und.slice(0, 15).forEach(t => L.push(fmt(t))); if (und.length > 15) L.push(`- and ${und.length - 15} more`); L.push(''); }
+  if (L.length <= 2) L.push('Nothing open.');
+  shareText = L.join('\n').trim();
+  try { await navigator.clipboard.writeText(shareText); importMsg = 'Copied. Paste it into your chat with Claude.'; shareText = ''; }
+  catch (e) { importMsg = 'Couldn\u2019t copy automatically. Select the text below and copy it.'; }
+  render();
+}
+
+/* ---------- weather (Open-Meteo, no key; Auckland) ---------- */
+const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-36.85&longitude=174.76&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1';
+let wx = null, wxAt = 0;
+const wxText = c => c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorm';
+function showWx(){ const el = $('#brief'); if (el) el.innerHTML = briefHtml(); }
+async function loadWx(){
+  try { const m = await tx('meta','readonly',s => s.get('weather')); if (m && m.v && m.v.date === today()){ wx = m.v.data; wxAt = m.v.at; showWx(); } } catch (e) {}
+  if (Date.now() - wxAt < 18e5 || navigator.onLine === false) return;
+  try {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(WX_URL, {signal: ctl.signal}); clearTimeout(to);
+    if (!r.ok) return;
+    const data = await r.json(); wx = data; wxAt = Date.now(); showWx();
+    if (storageOk) tx('meta','readwrite',s => s.put({k:'weather', v:{date:today(), at:wxAt, data}})).catch(() => {});
+  } catch (e) {}
+}
+
+/* ---------- offline support ---------- */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+/* ---------- start ---------- */
+(async () => {
+  try {
+    db = await open();
+    tasks = await tx('tasks','readonly',s => s.getAll()) || [];
+    const m = await tx('meta','readonly',s => s.get('cats'));
+    if (m && m.v) cats = m.v;
+    const lb = await tx('meta','readonly',s => s.get('lastBackup'));
+    if (lb && lb.v) lastBackup = lb.v;
+    const evm = await tx('meta','readonly',s => s.get('events'));
+    if (evm && Array.isArray(evm.v)) events = evm.v;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  } catch (err) {
+    storageOk = false;
+    alert('This browser is blocking on-device storage, so tasks won\u2019t be saved. Try opening the app in Safari outside Private Browsing.');
+  }
+  render();
+  loadWx();
+})();
+})();
+</script>
+</body>
+</html>
