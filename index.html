@@ -192,7 +192,7 @@ h2 .n{font-weight:400;opacity:.8}
 const $ = s => document.querySelector(s);
 const PRI = {high:3, medium:2, low:1};
 const DOT = {high:'var(--p-high)', medium:'var(--p-med)', low:'var(--p-low)'};
-let db, tasks = [], cats = ['Home','Work','Personal','Errands'], view = 'today', weekOff = 0, moving = null, lastBackup = 0, importMsg = '', pending = null, undoInfo = null, events = [], shareText = '', news = null, loc = {lat:-36.85, lon:174.76, name:'Auckland'}, editing = null, pri = 'medium', storageOk = true;
+let db, tasks = [], cats = ['Home','Work','Personal','Errands'], view = 'today', weekOff = 0, moving = null, lastBackup = 0, importMsg = '', pending = null, undoInfo = null, events = [], shareText = '', news = null, newsCheckedAt = 0, loc = {lat:-36.85, lon:174.76, name:'Auckland'}, editing = null, pri = 'medium', storageOk = true;
 
 /* ---------- storage (IndexedDB) ---------- */
 const open = () => new Promise((res, rej) => {
@@ -296,6 +296,9 @@ function render(){
       <h2>Calendar and reminders</h2>
       <p class="note">Run your iPhone Shortcut, then paste its output here. Reminders arrive as tasks and calendar events appear on Today and Week. Each paste replaces the events stored here. Headlines from a Claude news sweep are pasted the same way. ${events.length} upcoming ${events.length === 1 ? 'event' : 'events'} loaded.</p>
       <button class="big primary" data-act="paste">Paste from clipboard</button>
+      <h2>News</h2>
+      <p class="note">Headlines refresh automatically from your daily news job. A sweep imported from Claude also works, and whichever is newer is shown.</p>
+      <button class="big" data-act="newsnow">Refresh headlines now</button>
       <h2>Plan with Claude</h2>
       <p class="note">Copies your open tasks and upcoming events as plain text to paste into a chat, for planning help or a Gmail sweep that fits around your week.</p>
       <button class="big" data-act="copyweek">Copy my week</button>
@@ -419,6 +422,7 @@ $('#app').addEventListener('click', e => {
     else if (a === 'rep-undo') undoReplace();
     else if (a === 'paste') pasteImport();
     else if (a === 'copyweek') copyWeek();
+    else if (a === 'newsnow') refreshNews();
     else if (a === 'geo') useLocation();
     else if (a === 'geo-reset') setLoc({lat:-36.85, lon:174.76, name:'Auckland'});
     return;
@@ -431,7 +435,7 @@ $('#app').addEventListener('click', e => {
   if (e.target.closest('.chk')) toggle(row.dataset.id);
   else openSheet(tasks.find(t => t.id === row.dataset.id));
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#sheet').hidden){ render(); loadWx(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#sheet').hidden){ render(); loadWx(); loadNews(); } });
 
 /* ---------- backup: export and import (JSON) ---------- */
 async function exportData(){
@@ -604,20 +608,53 @@ async function pasteImport(){
 /* ---------- morning brief + copy my week ---------- */
 const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 const fmtMin = m => { const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + (h >= 12 ? 'pm' : 'am'); };
+function newsUrls(){
+  const urls = [], m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (m){
+    let repo = location.pathname.split('/')[1] || '';
+    if (!repo || /\.\w+$/.test(repo)) repo = location.hostname;
+    urls.push(`https://raw.githubusercontent.com/${m[1]}/${repo}/main/news.json`);
+  }
+  urls.push('news.json');
+  return urls;
+}
+async function loadNews(force){
+  if (navigator.onLine === false) return 'offline';
+  if (!force && Date.now() - newsCheckedAt < 18e5) return 'current';
+  newsCheckedAt = Date.now();
+  for (const url of newsUrls()){
+    try {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(url, {cache:'no-store', signal:ctl.signal}); clearTimeout(to);
+      if (!r.ok) continue;
+      const d = await r.json(), gen = Date.parse(d.generated);
+      if (!Array.isArray(d.news) || !d.news.length || !Number.isFinite(gen)) continue;
+      if (news && news.at >= gen) return 'current';
+      await setNews(d.news, gen); showWx(); return 'updated';
+    } catch (e) {}
+  }
+  return 'none';
+}
+async function refreshNews(){
+  const r = await loadNews(true);
+  importMsg = r === 'updated' ? 'Headlines updated.' : r === 'current' ? 'Headlines are already up to date.' : r === 'offline' ? 'You\u2019re offline, so headlines can\u2019t refresh right now.' : 'Couldn\u2019t find a headline feed yet. The daily job may not have run.';
+  render();
+}
 function newsHtml(){
-  if (!news || !news.items.length) return '<div class="news"><div class="nh">No headlines yet. Ask Claude for a news sweep, then paste it in Settings.</div></div>';
+  if (!news || !news.items.length) return '<div class="news"><div class="nh">No headlines yet. They appear after your daily news job runs, or you can import a sweep from Claude in Settings.</div></div>';
   const when = news.date === today() ? 'Updated ' + new Date(news.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : 'From ' + parse(news.date).toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'}) + '. Ask Claude for a fresh sweep.';
   const item = n => `<div class="ni"><span class="nt">${esc(n.topic)}</span>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>` : `<b>${esc(n.title)}</b>`}${n.summary || n.source ? `<small>${esc(n.summary)}${n.summary && n.source ? ' ' : ''}${n.source ? '(' + esc(n.source) + ')' : ''}</small>` : ''}</div>`;
   const a = news.items.slice(0, 5), b = news.items.slice(5);
   return `<div class="news"><div class="nh">In the news. ${esc(when)}</div>${a.map(item).join('')}${b.length ? `<details><summary>${b.length} more</summary>${b.map(item).join('')}</details>` : ''}</div>`;
 }
-async function setNews(list){
+async function setNews(list, at){
   const ok = [], str = (v, m) => typeof v === 'string' ? v.trim().slice(0, m) : '';
   for (const n of list.slice(0, 20)){
     if (!n || typeof n.title !== 'string' || !n.title.trim()) continue;
     ok.push({topic:str(n.topic, 30) || 'News', title:str(n.title, 200), summary:str(n.summary, 300), source:str(n.source, 40), url: typeof n.url === 'string' && /^https:\/\//.test(n.url.trim()) ? n.url.trim().slice(0, 500) : ''});
   }
-  news = {date:today(), at:Date.now(), items:ok};
+  const t = Number.isFinite(at) ? at : Date.now();
+  news = {date:ymd(new Date(t)), at:t, items:ok};
   if (storageOk){ try { await tx('meta','readwrite',s => s.put({k:'news', v:news})); } catch (e) {} }
   return ok.length;
 }
@@ -769,6 +806,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   }
   render();
   loadWx();
+  loadNews();
 })();
 })();
 </script>
