@@ -1,40 +1,40 @@
 {
-  "generated": "2026-12-22T23:21:27.728Z",
+  "generated": "2026-12-23T18:08:01.149Z",
   "news": [
     {
       "topic": "World",
-      "title": "Trump confirms deal to sell historic building near White House to his library foundation",
-      "summary": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
+      "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+      "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "SpaceX makes historic double catch of Starship rocket",
-      "summary": "The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+      "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+      "summary": "Arnold Schwarzenegger is among the stars paying tribute to the acclaimed actor and director.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "Low risk of severe respiratory illness MERS in New Zealand - Ministry of Health",
-      "summary": "MERS comes from a coronavirus transmitted to humans from camels, proving fatal in a third of cases.",
+      "title": "China's MERS cases: Everything we know so far",
+      "summary": "The Ministry of Health said the risk to New Zealand remains low for Middle Eastern Respiratory Syndrome (MERS).",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/health/3314408/low-risk-of-severe-respiratory-illness-mers-in-new-zealand-ministry-of-health"
+      "url": "https://www.rnz.co.nz/news/world/3325621/china-s-mers-cases-everything-we-know-so-far"
     },
     {
       "topic": "Markets",
-      "title": "Technical issue affecting scheduled payments for Westpac customers fixed",
-      "summary": "The bank earlieer warned customers that their scheduled payments may not go out as planned.",
+      "title": "8000 rows of data: What the hacked supermarket giant had on my family",
+      "summary": "Before the supermarket giant was hacked, RNZ data journalist Farah Hancock asked what information it had about her family. The answer: a lot.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3318472/technical-issue-affecting-scheduled-payments-for-westpac-customers-fixed"
+      "url": "https://www.rnz.co.nz/news/business/3328892/8000-rows-of-data-what-the-hacked-supermarket-giant-had-on-my-family"
     },
     {
       "topic": "Markets",
-      "title": "What is (and isn't) open on Christmas Day in New Zealand",
-      "summary": "By now, for many of us, the presents will be wrapped and the groceries bought. But for those who need a last-minute gift or a dash to the supermarket, you may be in luck.",
+      "title": "Rural insurer FMG hit by cyber attack",
+      "summary": "FMG has temporarily deactivated its online platform as a precaution after some client information was affected in a cyber attack.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/life/Christmas/what-is-and-isn-t-open-on-christmas-day-in-new-zealand"
+      "url": "https://www.rnz.co.nz/news/business/3318894/rural-insurer-fmg-hit-by-cyber-attack"
     },
     {
       "topic": "Markets",
@@ -52,24 +52,24 @@
     },
     {
       "topic": "Economy",
-      "title": "UK government borrows less than expected in November",
-      "summary": "Official data show the government borrowed £8.7bn last month, while economic growth has been revised down.",
+      "title": "Why TV prices are beating inflation",
+      "summary": "When most things are getting more expensive, televisions have become better value. Why is that?",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
-      "summary": "Xbox said it was investigating and \"working to get things back to normal as soon as possible\".",
+      "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+      "summary": "Independent researchers say the vulnerability is theoretical - but if acted on could increase potential future \"catastrophic\" AI risks.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-      "summary": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission.…",
+      "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+      "summary": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety…",
       "source": "The Verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
     }
   ]
 }
