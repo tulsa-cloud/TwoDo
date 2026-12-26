@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-25T18:00:05.429Z",
+  "generated": "2026-12-26T17:56:48.647Z",
   "news": [
     {
       "topic": "World",
-      "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
-      "summary": "Both sides accused each other of violations but neither reported major strikes on the second of three short ceasefires.",
+      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+      "summary": "His warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
-      "summary": "Troops near Sumy tell the BBC they won't hesitate to act if Russian forces appear to be preparing to attack.",
+      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+      "summary": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
@@ -24,17 +24,17 @@
     },
     {
       "topic": "Markets",
-      "title": "Retailers pin year's last hopes on Boxing Day rush",
-      "summary": "Christmas Eve was the year's busiest shopping day, according to figures released by Paymark.",
+      "title": "Supermarket website outages leave shoppers with disabilities struggling to access groceries",
+      "summary": "Several of the country's leading supermarket chains have taken down their sites after cyberattacks.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3361171/retailers-pin-year-s-last-hopes-on-boxing-day-rush"
+      "url": "https://www.rnz.co.nz/news/science-and-technology/3364960/supermarket-website-outages-leave-shoppers-with-disabilities-struggling-to-access-groceries"
     },
     {
       "topic": "Markets",
-      "title": "'No cowboys!': Being a debt collector and other unusual jobs",
-      "summary": "What it takes to work in a \"unique\" industry.",
+      "title": "No timeframe for restoring New World, Pak'nSave sites after attempted hack",
+      "summary": "The websites were taken offline as a precaution after Foodstuffs detected malicious activity.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3358439/no-cowboys-being-a-debt-collector-and-other-unusual-jobs"
+      "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
     },
     {
       "topic": "Markets",
@@ -45,24 +45,24 @@
     },
     {
       "topic": "Economy",
-      "title": "NZ lamb exporters brace form another wave of US tariffs",
-      "summary": "But the new recommendations have more hurdles to jump, before they become set in stone.",
+      "title": "'No cowboys!': Being a debt collector and other unusual jobs",
+      "summary": "What it takes to work in a \"unique\" industry.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3338497/nz-lamb-exporters-brace-form-another-wave-of-us-tariffs"
+      "url": "https://www.rnz.co.nz/news/business/3358439/no-cowboys-being-a-debt-collector-and-other-unusual-jobs"
     },
     {
       "topic": "Economy",
-      "title": "US and China agree to extend trade truce by six months",
-      "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "topic": "Tech and AI",
       "title": "China warns of global economic chaos over US chip law",
       "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
       "source": "BBC News",
       "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "topic": "Tech and AI",
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "summary": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI.",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
