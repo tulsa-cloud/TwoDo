@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-26T17:56:48.647Z",
+  "generated": "2026-12-27T17:57:36.806Z",
   "news": [
     {
       "topic": "World",
-      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
-      "summary": "His warning comes after one person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odesa.",
+      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-      "summary": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
+      "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+      "summary": "UN ambassador Mike Waltz's remarks come as speculation grows that the US is considering taking military action against its Caribbean neighbour.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
@@ -24,6 +24,13 @@
     },
     {
       "topic": "Markets",
+      "title": "'Investigation is ongoing': HelloFresh confirms cyberattack",
+      "summary": "Customers' passwords and full payment details were not compromised.",
+      "source": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3372676/investigation-is-ongoing-hellofresh-confirms-cyberattack"
+    },
+    {
+      "topic": "Markets",
       "title": "Supermarket website outages leave shoppers with disabilities struggling to access groceries",
       "summary": "Several of the country's leading supermarket chains have taken down their sites after cyberattacks.",
       "source": "RNZ",
@@ -31,17 +38,10 @@
     },
     {
       "topic": "Markets",
-      "title": "No timeframe for restoring New World, Pak'nSave sites after attempted hack",
-      "summary": "The websites were taken offline as a precaution after Foodstuffs detected malicious activity.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
-    },
-    {
-      "topic": "Markets",
-      "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
-      "summary": "Imperial Brands, which owns Davidoff cigarettes and Blu Vapes, would be the latest big UK company to leave the FTSE 100.",
+      "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
+      "summary": "Rail authorities have warned of \"severe disruption\" on popular routes in northern England and into Scotland.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Economy",
