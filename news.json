@@ -1,75 +1,68 @@
 {
-  "generated": "2026-12-27T17:57:36.806Z",
+  "generated": "2026-12-28T18:08:04.331Z",
   "news": [
     {
       "topic": "World",
-      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+      "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
-      "summary": "UN ambassador Mike Waltz's remarks come as speculation grows that the US is considering taking military action against its Caribbean neighbour.",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "topic": "World",
-      "title": "Air Canada jet hits Air New Zealand plane on tarmac at Vancouver International Airport",
-      "summary": "No passengers were reported to be injured and both flights were cancelled.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3357611/air-canada-jet-hits-air-new-zealand-plane-on-tarmac-at-vancouver-international-airport"
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Markets",
-      "title": "'Investigation is ongoing': HelloFresh confirms cyberattack",
-      "summary": "Customers' passwords and full payment details were not compromised.",
+      "title": "Tracking the hacks: Spark, Skinny websites taken down, re-instated after 'suspicious activity'",
+      "summary": "The information accessed didn't include credit card or banking details.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3372676/investigation-is-ongoing-hellofresh-confirms-cyberattack"
+      "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
     },
     {
       "topic": "Markets",
-      "title": "Supermarket website outages leave shoppers with disabilities struggling to access groceries",
-      "summary": "Several of the country's leading supermarket chains have taken down their sites after cyberattacks.",
+      "title": "What's ahead for the housing market in 2027?",
+      "summary": "The sites were back up and running within hours on Boxing Day.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/science-and-technology/3364960/supermarket-website-outages-leave-shoppers-with-disabilities-struggling-to-access-groceries"
+      "url": "https://www.rnz.co.nz/news/business/3377496/what-s-ahead-for-the-housing-market-in-2027"
     },
     {
       "topic": "Markets",
-      "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
-      "summary": "Rail authorities have warned of \"severe disruption\" on popular routes in northern England and into Scotland.",
+      "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
+      "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Economy",
-      "title": "'No cowboys!': Being a debt collector and other unusual jobs",
-      "summary": "What it takes to work in a \"unique\" industry.",
+      "title": "Ex-Ponsonby police station empty for seven years, up for sale",
+      "summary": "After selling in 2021, the site was put for sale again in March 2025.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3358439/no-cowboys-being-a-debt-collector-and-other-unusual-jobs"
+      "url": "https://www.rnz.co.nz/news/business/3364348/ex-ponsonby-police-station-empty-for-seven-years-up-for-sale"
     },
     {
       "topic": "Economy",
-      "title": "China warns of global economic chaos over US chip law",
-      "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+      "summary": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "German voice actors who fear being dubbed out of existence by AI",
-      "summary": "Hundreds of dubbing actors have for months objected to a contract that they fear could eventually see them replaced by AI.",
+      "title": "Indian courts have more than 50 million pending cases - can AI help?",
+      "summary": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "Jensen Huang and the dark side of the founder myth",
-      "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post…",
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes…",
       "source": "The Verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
     }
   ]
 }
