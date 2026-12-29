@@ -1,68 +1,75 @@
 {
-  "generated": "2026-12-28T18:08:04.331Z",
+  "generated": "2026-12-29T18:07:41.473Z",
   "news": [
     {
       "topic": "World",
-      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
-      "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
+      "title": "US strike on Havana in maps and images",
+      "summary": "Satellite images showed at least one building had been almost entirely destroyed.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-      "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+      "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "topic": "World",
+      "title": "Cuban strikes a 'real throwback' to US imperialism a century ago - expert",
+      "summary": "A New Zealand expert says the US strike on Cuba is a sign the US administration is serious about changing the Cuban regime.",
+      "source": "RNZ",
+      "url": "https://www.rnz.co.nz/news/world/3382806/cuban-strikes-a-real-throwback-to-us-imperialism-a-century-ago-expert"
     },
     {
       "topic": "Markets",
+      "title": "Pud-loving punters delighted by gargantuan pavlova",
+      "summary": "Too many egg whites left after Christmas baking? A Lower Hutt bakery has found an answer to the dilemma.",
+      "source": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3382803/pud-loving-punters-delighted-by-gargantuan-pavlova"
+    },
+    {
+      "topic": "Markets",
+      "title": "Costs a concern in aftermath of deaths, company says",
+      "summary": "When so many are struggling to keep up with the cost of living, how do you manage the cost of dying?",
+      "source": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3381639/costs-a-concern-in-aftermath-of-deaths-company-says"
+    },
+    {
+      "topic": "Markets",
+      "title": "Discount retailer Poundstretcher on brink of administration",
+      "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "topic": "Economy",
       "title": "Tracking the hacks: Spark, Skinny websites taken down, re-instated after 'suspicious activity'",
       "summary": "The information accessed didn't include credit card or banking details.",
       "source": "RNZ",
       "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks"
     },
     {
-      "topic": "Markets",
-      "title": "What's ahead for the housing market in 2027?",
-      "summary": "The sites were back up and running within hours on Boxing Day.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3377496/what-s-ahead-for-the-housing-market-in-2027"
-    },
-    {
-      "topic": "Markets",
-      "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
-      "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss"
-    },
-    {
       "topic": "Economy",
-      "title": "Ex-Ponsonby police station empty for seven years, up for sale",
-      "summary": "After selling in 2021, the site was put for sale again in March 2025.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3364348/ex-ponsonby-police-station-empty-for-seven-years-up-for-sale"
-    },
-    {
-      "topic": "Economy",
-      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-      "summary": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+      "title": "Man who sofa surfed for two years calls for housing action",
+      "summary": "Barry Gelling sought help from charity Housing Matters before securing a home in Ramsey.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/c34gnz0z52jko?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "Indian courts have more than 50 million pending cases - can AI help?",
-      "summary": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
+      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+      "summary": "Your guide to five gadgets set to launch next year, alongside some major expected announcements, and why they might be the next big thing.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes…",
+      "title": "PlayStation has been training AI on your personal data for months",
+      "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a…",
       "source": "The Verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
     }
   ]
 }
