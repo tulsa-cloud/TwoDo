@@ -1,26 +1,26 @@
 {
-  "generated": "2026-12-29T18:07:41.473Z",
+  "generated": "2026-12-30T22:51:55.665Z",
   "news": [
     {
       "topic": "World",
-      "title": "US strike on Havana in maps and images",
-      "summary": "Satellite images showed at least one building had been almost entirely destroyed.",
+      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+      "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
-      "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
+      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+      "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "Cuban strikes a 'real throwback' to US imperialism a century ago - expert",
-      "summary": "A New Zealand expert says the US strike on Cuba is a sign the US administration is serious about changing the Cuban regime.",
+      "title": "Trump's ex-deputy chief of staff Chris Liddell knighted in New Year Honours",
+      "summary": "Liddell, who says he no longer talks to Trump, is now on the board of directors at AI company Anthropic.",
       "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/world/3382806/cuban-strikes-a-real-throwback-to-us-imperialism-a-century-ago-expert"
+      "url": "https://www.rnz.co.nz/news/political/3386730/trump-s-ex-deputy-chief-of-staff-chris-liddell-knighted-in-new-year-honours"
     },
     {
       "topic": "Markets",
@@ -38,10 +38,10 @@
     },
     {
       "topic": "Markets",
-      "title": "Discount retailer Poundstretcher on brink of administration",
-      "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
+      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Economy",
@@ -59,17 +59,17 @@
     },
     {
       "topic": "Tech and AI",
-      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
-      "summary": "Your guide to five gadgets set to launch next year, alongside some major expected announcements, and why they might be the next big thing.",
+      "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+      "summary": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
-      "title": "PlayStation has been training AI on your personal data for months",
-      "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a…",
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports…",
       "source": "The Verge",
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
     }
   ]
 }
