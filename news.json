@@ -1,61 +1,54 @@
 {
-  "generated": "2026-12-31T18:06:12.792Z",
+  "generated": "2027-01-01T17:59:49.065Z",
   "news": [
     {
       "topic": "World",
-      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-      "summary": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+      "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+      "summary": "President Trump says he expects the Castro family \"would be leaving\" Cuba and \"all options\" remain on the table.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "World",
-      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-      "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "summary": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "topic": "World",
-      "title": "Trump's ex-deputy chief of staff Chris Liddell knighted in New Year Honours",
-      "summary": "Liddell, who says he no longer talks to Trump, is now on the board of directors at AI company Anthropic.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/political/3386730/trump-s-ex-deputy-chief-of-staff-chris-liddell-knighted-in-new-year-honours"
+      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Markets",
+      "title": "NZ companies not treating data like the taonga it is, Māori cyber security expert says",
+      "summary": "Non-profit organisations are particularly struggling to deal with cyber attacks, Duat Security founder Denise Carter-Bennett says.",
+      "source": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3398096/nz-companies-not-treating-data-like-the-taonga-it-is-maori-cyber-security-expert-says"
+    },
+    {
+      "topic": "Markets",
+      "title": "Ask Susan: 2026's most talked-about questions",
+      "summary": "A stepmum battling to keep her house and a nervous investor were among those who asked curly money questions.",
+      "source": "RNZ",
+      "url": "https://www.rnz.co.nz/news/business/3397279/ask-susan-2026-s-most-talked-about-questions"
+    },
+    {
+      "topic": "Markets",
+      "title": "Energy bills rise for millions as price cap jumps by 26%",
+      "summary": "Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "topic": "Economy",
       "title": "Is 2027 the year the economy gets better?",
       "summary": "We survived until 2025. We stayed in the mix until 2026. But what about the coming 12 months?",
       "source": "RNZ",
       "url": "https://www.rnz.co.nz/news/business/3377595/is-2027-the-year-the-economy-gets-better"
     },
     {
-      "topic": "Markets",
-      "title": "Woolworths reveals financial toll of pre-Christmas cyberhack",
-      "summary": "The impact on the company on this side of the Tasman has been estimated at $NZ90m.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3389508/woolworths-reveals-financial-toll-of-pre-christmas-cyberhack"
-    },
-    {
-      "topic": "Markets",
-      "title": "Why has the US banned Chinese cars?",
-      "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
-      "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss"
-    },
-    {
       "topic": "Economy",
-      "title": "Pud-loving punters delighted by gargantuan pavlova",
-      "summary": "Too many egg whites left after Christmas baking? A Lower Hutt bakery has found an answer to the dilemma.",
-      "source": "RNZ",
-      "url": "https://www.rnz.co.nz/news/business/3382803/pud-loving-punters-delighted-by-gargantuan-pavlova"
-    },
-    {
-      "topic": "Economy",
-      "title": "Household energy bills forecast to fall in spring - but by just 1%",
-      "summary": "Costs will remain high following a sharp rise in January, energy consultancy Cornwall Insight predicts.",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss"
     },
     {
       "topic": "Tech and AI",
@@ -66,10 +59,10 @@
     },
     {
       "topic": "Tech and AI",
-      "title": "2026’s biggest power play",
-      "summary": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three…",
+      "title": "Meet the new tech laws of 2027",
+      "summary": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic…",
       "source": "The Verge",
-      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids"
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
     }
   ]
 }
